@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manga Reader | Responsive Reader & Catalog</title>
+  <meta name="description" content="A beautiful, high-performance responsive reader and library catalog for manga fans.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Top Nav Header -->
+    <header class="app-header glass-panel">
+      <div class="header-left">
+        <button id="btn-back" class="nav-back-btn hidden" title="Back to Library"><i data-lucide="arrow-left"></i></button>
+        <span class="logo-text"><i data-lucide="book-open"></i> MangaZen</span>
+      </div>
+      
+      <!-- Middle title (only active when reading) -->
+      <div class="reader-title" id="reader-title-info">
+        <span class="manga-title">Dawn of the Sakura</span>
+        <span class="divider">/</span>
+        <span class="chapter-title">Chapter 1: The First Blossom</span>
+      </div>
+
+      <div class="header-right">
+        <!-- Reader Config Panel (Only visible in reading mode) -->
+        <div id="reader-controls" class="reader-controls hidden">
+          <button id="btn-toggle-flow" class="control-btn" title="Toggle Scroll Mode (Vertical/Horizontal)"><i data-lucide="scroll"></i> Mode</button>
+          <button id="btn-zoom-in" class="control-btn" title="Zoom In"><i data-lucide="zoom-in"></i></button>
+          <button id="btn-zoom-out" class="control-btn" title="Zoom Out"><i data-lucide="zoom-out"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      
+      <!-- VIEW 1: CATALOG VIEW (LIBRARY) -->
+      <section id="view-catalog" class="view-panel active">
+        
+        <!-- Filters Bar -->
+        <div class="catalog-filters">
+          <button class="filter-btn active" data-genre="all">All Titles</button>
+          <button class="filter-btn" data-genre="action">Action</button>
+          <button class="filter-btn" data-genre="romance">Drama</button>
+          <button class="filter-btn" data-genre="fantasy">Fantasy</button>
+        </div>
+
+        <!-- Manga Grid -->
+        <div class="manga-grid" id="manga-grid">
+          <!-- Cards will load dynamically -->
+        </div>
+      </section>
+
+      <!-- VIEW 2: READER PANEL (PAGES VISUALIZER) -->
+      <section id="view-reader" class="view-panel">
+        
+        <!-- Interactive pages container -->
+        <div class="pages-viewport vertical-flow" id="pages-viewport">
+          <!-- Pages will load dynamically here -->
+        </div>
+
+        <!-- Floating Reader Nav (Bottom) -->
+        <nav class="reader-nav-footer glass-panel" id="reader-nav-footer">
+          <button id="btn-prev-page" class="nav-page-btn"><i data-lucide="chevron-left"></i> Prev</button>
+          <div class="page-indicator">
+            Page <span id="current-page-num">1</span> of <span id="total-page-num">4</span>
+          </div>
+          <button id="btn-next-page" class="nav-page-btn">Next <i data-lucide="chevron-right"></i></button>
+        </nav>
+      </section>
+
+    </main>
+
+    <!-- OFFLINE STATUS WIDGET (Bottom Right Corner Floating) -->
+    <div class="offline-widget glass-panel" id="offline-widget">
+      <div class="offline-header">
+        <i data-lucide="wifi"></i>
+        <span>Offline Cache</span>
+        <button id="btn-download" class="download-btn" title="Download for Offline Reading"><i data-lucide="download-cloud"></i></button>
+      </div>
+      <div class="download-progress-bar-wrapper hidden" id="progress-wrapper">
+        <div class="download-progress-bar" id="download-progress"></div>
+      </div>
+      <div class="status-text" id="offline-status">Active (Connected)</div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
